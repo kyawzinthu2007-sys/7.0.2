@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSO Edu — Writing Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/edu/static/style.css">
+<link rel="icon" href="/edu/edu-logo.png">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark"><img src="/edu/edu-logo.png" alt="TSO Edu logo"></span>
+    <div class="brand-text"><b>TSO Edu</b><small>Writing Coach · Offline &amp; private</small></div>
+  </div>
+  <a href="/" id="backToJobBoard" class="back-to-jobboard">← Back to Job Board</a>
+  <div class="edu-language-switch" role="group" aria-label="Essay language">
+    <span class="language-label" id="languageLabel">Language</span>
+    <button type="button" class="language-btn active" id="langEnglish" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" class="language-btn" id="langMyanmar" data-lang="my" aria-pressed="false">မြန်မာ</button>
+  </div>
+  <div class="status" id="status"><span class="dot"></span> Database ready</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="eyebrow">RULE-BASED · CEFR-CALIBRATED</span>
+      <h1 data-i18n="heroTitle">Write it.<br>Measure it. <em>Level up.</em></h1>
+      <p data-i18n="heroDesc">Deterministic language checking against an offline reference database — automatic essay-type detection, a CEFR-style level estimate, and click-to-fix corrections. No cloud, no model download.</p>
+    </div>
+    <div class="hero-ruler" aria-hidden="true">
+      <div class="ruler-track">
+        <div class="ruler-marker" id="heroMarker" style="left:0%"><span id="heroMarkerLabel">—</span></div>
+      </div>
+      <div class="ruler-ticks">
+        <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-strip">
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <h3>No prompt crafting</h3>
+      <p>The evaluation framework is already built into the interface — open the editor and analyze, instead of writing a multi-step prompt to get detailed feedback.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🧩</span>
+      <h3>Multi-step audit, not one pass</h3>
+      <p>Thesis strength, evidence relevance and logic continuity are checked in separate, isolated passes — not one single-shot generation that can gloss over weak spots.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🗂️</span>
+      <h3>A workspace, not a wall of text</h3>
+      <p>A synchronized 3-column layout maps the audit, the underlined feedback, and micro-edits directly to the line in your essay they refer to.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎯</span>
+      <h3>Calibrated to real rubrics</h3>
+      <p>Scores are predicted against the standard you choose — AP Literature, IELTS Academic, or a generic syllabus rubric — instead of vague praise.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✍️</span>
+      <h3>Micro-edits, not ghostwriting</h3>
+      <p>You get flagged fallacies and click-to-apply line edits, never a full rewrite — so the voice and authorship stay yours.</p>
+    </div>
+  </section>
+
+  <section class="editor-card generate-card">
+    <div class="edu-page-mode-switch" id="eduPageModeSwitch" role="group" aria-label="Writing mode">
+      <span class="language-label" id="modeLabel">Mode</span>
+      <button type="button" class="language-btn active" id="modeEssay" data-mode="essay" aria-pressed="true">Essay</button>
+      <button type="button" class="language-btn" id="modeDebate" data-mode="debate" aria-pressed="false">Debate</button>
+    </div>
+    <div class="toolbar">
+      <label class="title-input" data-i18n-label="titleTopic">Essay title/topic
+        <input id="genTitle" type="text" placeholder="e.g. The impact of technology on education" data-i18n-placeholder="topicPlaceholder" autocomplete="off">
+      </label>
+      <label class="rubric-input" data-i18n-label="essayType">Essay type
+        <select id="genEssayType">
+          <option value="descriptive" data-i18n="descriptive">Descriptive Essay</option>
+          <option value="process" data-i18n="process">Process Essay</option>
+          <option value="expository" data-i18n="expository">Expository Essay</option>
+          <option value="argumentative" data-i18n="argumentative">Argumentative Essay</option>
+        </select>
+      </label>
+      <label class="rubric-input" id="debateStanceWrap" style="display:none">ရပ်တည်ချက်
+        <select id="debateStance">
+          <option value="support">ထောက်ခံ</option>
+          <option value="oppose">ကန့်ကွက်</option>
+        </select>
+      </label>
+      <label class="rubric-input" data-i18n-label="level">Level
+        <select id="genLevel">
+          <option value="primary" data-i18n="primary">မူလတန်း</option>
+          <option value="middle" data-i18n="middle">အလယ်တန်း</option>
+          <option value="high" data-i18n="high" selected>အထက်တန်း</option>
+        </select>
+      </label>
+      <label class="rubric-input" data-i18n-label="length">Length
+        <select id="genWords">
+          <option value="180">~180 words</option>
+          <option value="250" selected>~250 words</option>
+          <option value="350">~350 words</option>
+          <option value="450">~450 words</option>
+        </select>
+      </label>
+      <button id="generateEssayBtn" class="primary">✨ Generate essay (3 TSO coins)</button>
+      <span class="hint" id="generateHint">Writes a full model essay from your title, type and level, then loads it into the editor below.</span>
+    </div>
+  </section>
+
+  <section class="editor-card">
+    <div class="toolbar">
+      <button id="newBtn" data-i18n="newBtn">＋ New</button><button id="clearBtn" data-i18n="clearBtn">Clear</button>
+      <label class="title-input" data-i18n-label="titleTopic">Essay title/topic
+        <input id="essayTitle" type="text" placeholder="e.g. The impact of technology on education" data-i18n-placeholder="topicPlaceholder" autocomplete="off">
+      </label>
+      <label class="rubric-input" data-i18n-label="grading">Grading standard
+        <select id="rubricSelect">
+          <option value="general">General CEFR band</option>
+          <option value="ap_lit">AP Literature &amp; Composition (1–9)</option>
+          <option value="ielts_academic">IELTS Academic Writing Task 2 (Band 0–9)</option>
+          <option value="custom">Custom syllabus rubric (A–F)</option>
+        </select>
+      </label>
+      <button id="analyzeBtn" class="primary">Analyze writing (2 TSO coins)</button>
+      <span class="hint" id="coinBalanceHint"></span>
+      <span class="hint" id="detectedTypeHint">Essay type is detected automatically from your writing.</span>
+    </div>
+    <div class="editor-wrap"><div id="highlightLayer" aria-hidden="true"></div><textarea id="editor" spellcheck="true" placeholder="Paste or write your paragraph here…" data-i18n-placeholder="editorPlaceholder"></textarea></div>
+    <div class="legend"><span><i class="u grammar"></i> Grammar</span><span><i class="u vocabulary"></i> Vocabulary</span><span><i class="u accuracy"></i> Accuracy</span><span><i class="u coherence"></i> Coherence</span><span class="legend-hint">Click Analyze to refresh highlights · Click a correction or repeated word to improve it</span></div>
+    <div class="bottom"><span id="liveStats">0 words · 0 sentences · 0 characters</span><span>Local analysis engine</span></div>
+  </section>
+
+  <section class="dashboard">
+    <div class="score-main">
+      <div class="level-chip" id="levelChip">A1</div>
+      <div class="dial" id="dial"><svg viewBox="0 0 120 120"><circle class="dial-track" cx="60" cy="60" r="52"></circle><circle class="dial-fill" id="dialFill" cx="60" cy="60" r="52"></circle></svg><span id="overall">0</span><small>/100</small></div>
+      <h2 data-i18n="currentLevel">Current writing level</h2>
+      <p id="levelText">Analyze your writing to estimate your CEFR-style level.</p>
+      <div class="rubric-score empty" id="rubricScore">Choose a grading standard above and analyze to see a calibrated score prediction.</div>
+    </div>
+    <div class="scores" id="scores"></div>
+    <div class="method-note"><b>How the level is estimated</b><p>Grammar accuracy 20% · grammar complexity 15% · vocabulary range 15% · vocabulary precision 10% · cohesion 10% · coherence 10% · task relevance 10% · sentence variety 5% · development 5%. A core-skill ceiling prevents advanced vocabulary from hiding weak grammar or accuracy.</p></div>
+  </section>
+
+  <section class="progress-panel">
+    <div><span class="eyebrow" data-i18n="nextTarget">NEXT TARGET</span><h3 data-i18n="stretch">Stretch toward <strong id="targetLevel">B2</strong></h3><p id="targetText">Suggestions are intentionally above your current estimated level.</p></div>
+    <div class="path"><span>A1</span><b>→</b><span>A2</span><b>→</b><span>B1</span><b>→</b><span>B2</span><b>→</b><span>C1</span><b>→</b><span>C2</span></div>
+  </section>
+
+  <section class="grid audit-grid">
+    <div class="panel"><div class="panel-title"><h3 data-i18n="audit">Multi-step audit</h3><span>Thesis · evidence · logic · structure</span></div><div id="auditPipeline" class="audit-pipeline empty">Enter an essay title/topic and analyze your writing.</div></div>
+    <div class="panel"><div class="panel-title"><h3 data-i18n="underlined">Underlined feedback</h3><span>Linked to the line it flags</span></div><div id="issues" class="list empty">No analysis yet.</div></div>
+    <div class="panel"><div class="panel-title"><h3 data-i18n="microEdits">Micro-edits, not rewrites</h3><span>Good · Better · Best — click to apply</span></div><div id="suggestions" class="list empty">Suggestions will appear here.</div></div>
+  </section>
+
+  <section class="grid lower">
+    <div class="panel"><div class="panel-title"><h3 data-i18n="paragraphFeedback">Paragraph feedback</h3><span>Writing coaching</span></div><div id="paragraphFeedback" class="feedback empty">Write a paragraph and analyze it to receive feedback.</div></div>
+    <div class="panel"><div class="panel-title"><h3>Linking words</h3><span id="linkLevel">Target level</span></div><div id="linkingWords" class="links empty">Examples will appear here.</div><div class="tipbox">Use a linker only when it accurately expresses the relationship between ideas.</div></div>
+  </section>
+
+  <section class="panel idea-map-panel">
+    <div class="panel-title">
+      <h3>Idea Map</h3>
+      <span>Architecture sketch of your essay's structure · Free · Offline · Auto-generated on Analyze or Generate Essay</span>
+    </div>
+    <div class="idea-map-toolbar">
+      <button id="ideaMapBtn" class="primary">Refresh idea map</button>
+      <label class="sketch-toggle"><input type="checkbox" id="sketchToggle" checked> Include artistic sketch layer</label>
+      <button id="ideaMapDownloadSvg" class="secondary" disabled>Download SVG</button>
+      <button id="ideaMapDownloadJpg" class="secondary" disabled>Save as JPEG</button>
+      <span class="hint" id="ideaMapHint">Generated automatically when you click Analyze or Generate Essay. No AI call, no coins.</span>
+    </div>
+    <div id="ideaMapCanvas" class="idea-map-canvas empty">Write an essay, then click Analyze or Generate Essay — the idea map appears here automatically.</div>
+  </section>
+
+  <section class="panel stats"><div class="panel-title"><h3 data-i18n="writingStats">Writing statistics</h3><span>Live analysis</span></div><div id="stats" class="statgrid"></div></section>
+
+  <div class="repeat-popover hidden" id="repeatPopover">
+    <div class="repeat-head"><b>Repeated word</b><button type="button" id="repeatClose" aria-label="Close">×</button></div>
+    <div class="repeat-body"><div id="repeatWordInfo"></div><div class="repeat-choices" id="repeatChoices"></div></div>
+  </div>
+</main>
+<script src="/edu/static/app.js"></script>
+</body></html>
